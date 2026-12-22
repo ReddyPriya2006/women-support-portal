@@ -3,9 +3,13 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 // Admin Login
-const adminLogin = async(req, res) => {
+const adminLogin = async (req, res) => {
     try {
+        // Get email and password from request
         const { email, password } = req.body;
+
+        console.log("Login Email:", email);
+        console.log("Password Received:", !!password);
 
         // Check email and password
         if (!email || !password) {
@@ -16,7 +20,9 @@ const adminLogin = async(req, res) => {
         }
 
         // Find admin
-        const admin = await Admin.findOne({ email });
+        const admin = await Admin.findOne({
+            email: email.toLowerCase().trim()
+        });
 
         if (!admin) {
             return res.status(401).json({
@@ -39,15 +45,18 @@ const adminLogin = async(req, res) => {
         }
 
         // Generate JWT Token
-        const token = jwt.sign({
+        const token = jwt.sign(
+            {
                 id: admin._id,
                 role: admin.role
             },
-            process.env.JWT_SECRET, {
+            process.env.JWT_SECRET,
+            {
                 expiresIn: "1d"
             }
         );
 
+        // Send response
         res.status(200).json({
             success: true,
             message: "Admin login successful",

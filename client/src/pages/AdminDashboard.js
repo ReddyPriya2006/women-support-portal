@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 function AdminDashboard() {
+    const { t } = useTranslation();
+
     const [resources, setResources] = useState([]);
     const [editId, setEditId] = useState(null);
 
@@ -55,19 +58,19 @@ function AdminDashboard() {
             );
 
             const data = await response.json();
-            alert(data.message);
+            alert(data.success ? t("resourceUpdated") : data.message);
 
             if (data.success) {
                 setEditId(null);
                 fetchResources();
             }
         } catch (error) {
-            alert("Update failed");
+            alert(t("updateFailed"));
         }
     };
 
     const handleDelete = async (id) => {
-        if (!window.confirm("Are you sure you want to delete this resource?")) {
+        if (!window.confirm(t("confirmDeleteResource"))) {
             return;
         }
 
@@ -83,45 +86,56 @@ function AdminDashboard() {
             );
 
             const data = await response.json();
-            alert(data.message);
+            alert(data.success ? t("resourceDeleted") : data.message);
 
             if (data.success) {
                 fetchResources();
             }
         } catch (error) {
-            alert("Delete failed");
+            alert(t("deleteFailed"));
         }
+    };
+
+    const getCategoryName = (value) => {
+        const categoryNames = {
+            "Women's Rights": "womensRights",
+            "Government Schemes": "governmentSchemes",
+            "Helplines": "helplines",
+            "Support Organizations": "supportOrganizations"
+        };
+
+        return t(categoryNames[value] || value);
     };
 
     return (
         <div className="container admin-dashboard">
 
-            <h1>Admin Dashboard</h1>
+            <h1>{t("adminDashboardTitle")}</h1>
 
             <div className="admin-header">
-                <h2>Manage Resources</h2>
+                <h2>{t("manageResources")}</h2>
 
                 <button
                     className="add-resource-btn"
                     onClick={() => window.location.href = "/add-resource"}
                 >
-                    + Add New Resource
+                    + {t("addNewResource")}
                 </button>
             </div>
 
             <p className="total-resources">
-                Total Resources: {resources.length}
+                {t("totalResources")}: {resources.length}
             </p>
 
             {editId && (
                 <div className="register-form">
-                    <h2>Edit Resource</h2>
+                    <h2>{t("editResource")}</h2>
 
                     <form onSubmit={handleUpdate}>
                         <input
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Title"
+                            placeholder={t("title")}
                             required
                         />
 
@@ -129,17 +143,25 @@ function AdminDashboard() {
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
                         >
-                            <option>Women's Rights</option>
-                            <option>Government Schemes</option>
-                            <option>Helplines</option>
-                            <option>Support Organizations</option>
+                            <option value="Women's Rights">
+                                {t("womensRights")}
+                            </option>
+                            <option value="Government Schemes">
+                                {t("governmentSchemes")}
+                            </option>
+                            <option value="Helplines">
+                                {t("helplines")}
+                            </option>
+                            <option value="Support Organizations">
+                                {t("supportOrganizations")}
+                            </option>
                         </select>
 
                         <textarea
                             rows="6"
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            placeholder="Description"
+                            placeholder={t("description")}
                             minLength="20"
                             required
                         />
@@ -147,57 +169,63 @@ function AdminDashboard() {
                         <input
                             value={contactNumber}
                             onChange={(e) => setContactNumber(e.target.value)}
-                            placeholder="Contact Number"
+                            placeholder={t("contactNumber")}
                         />
 
                         <input
                             value={websiteLink}
                             onChange={(e) => setWebsiteLink(e.target.value)}
-                            placeholder="Website Link"
+                            placeholder={t("websiteLink")}
                         />
 
-                        <button type="submit">Update Resource</button>
+                        <button type="submit">
+                            {t("updateResource")}
+                        </button>
 
                         <button
                             type="button"
                             className="cancel-btn"
                             onClick={() => setEditId(null)}
                         >
-                            Cancel
+                            {t("cancel")}
                         </button>
                     </form>
                 </div>
             )}
 
             <div className="resource-list">
-                {resources.map((resource) => (
-                    <div className="service-card" key={resource._id}>
+                {resources.length === 0 ? (
+                    <p>{t("noResources")}</p>
+                ) : (
+                    resources.map((resource) => (
+                        <div className="service-card" key={resource._id}>
 
-                        <h3>{resource.title}</h3>
+                            <h3>{resource.title}</h3>
 
-                        <p>{resource.category}</p>
+                            <p>{getCategoryName(resource.category)}</p>
 
-                        <p>{resource.description}</p>
+                            <p>{resource.description}</p>
 
-                        <div className="admin-actions">
+                            <div className="admin-actions">
 
-                            <button
-                                className="edit-btn"
-                                onClick={() => handleEdit(resource)}
-                            >
-                                Edit
-                            </button>
+                                <button
+                                    className="edit-btn"
+                                    onClick={() => handleEdit(resource)}
+                                >
+                                    {t("edit")}
+                                </button>
 
-                            <button
-                                className="delete-btn"
-                                onClick={() => handleDelete(resource._id)}
-                            >
-                                Delete
-                            </button>
+                                <button
+                                    className="delete-btn"
+                                    onClick={() => handleDelete(resource._id)}
+                                >
+                                    {t("delete")}
+                                </button>
 
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    ))
+                )}
             </div>
 
         </div>

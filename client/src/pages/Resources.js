@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 function Resources() {
+
+    const { t } = useTranslation();
+
     const [resources, setResources] = useState([]);
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
@@ -11,6 +15,7 @@ function Resources() {
 
     // Get All Resources
     useEffect(() => {
+
         fetch("http://localhost:5000/api/resources")
             .then((response) => response.json())
             .then((data) => {
@@ -21,11 +26,14 @@ function Resources() {
                 console.log(error);
                 setLoading(false);
             });
+
     }, []);
 
     // Get User Favourites
     useEffect(() => {
+
         if (token) {
+
             fetch("http://localhost:5000/api/favourites", {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -33,26 +41,32 @@ function Resources() {
             })
                 .then((response) => response.json())
                 .then((data) => {
+
                     if (data.success) {
                         setFavourites(
                             data.favourites.map((item) => item._id)
                         );
                     }
+
                 })
                 .catch((error) => console.log(error));
+
         }
+
     }, [token]);
 
     // Add or Remove Favourite
     const handleFavourite = async (resourceId) => {
+
         if (!token) {
-            alert("Please login to add favourites!");
+            alert(t("loginToFavourite"));
             return;
         }
 
         const isFavourite = favourites.includes(resourceId);
 
         try {
+
             const response = await fetch(
                 `http://localhost:5000/api/favourites/${resourceId}`,
                 {
@@ -66,26 +80,36 @@ function Resources() {
             const data = await response.json();
 
             if (data.success) {
+
                 if (isFavourite) {
+
                     setFavourites(
                         favourites.filter((id) => id !== resourceId)
                     );
+
                 } else {
+
                     setFavourites([...favourites, resourceId]);
+
                 }
+
             }
 
             alert(data.message);
 
         } catch (error) {
+
             console.log(error);
-            alert("Something went wrong!");
+            alert(t("somethingWrong"));
+
         }
+
     };
 
     // Search and Category Filter
     const filteredResources = resources.filter((resource) => {
-        const matchesSearch = resource.title
+
+        const matchesSearch = (resource.title || "")
             .toLowerCase()
             .includes(search.toLowerCase());
 
@@ -93,23 +117,52 @@ function Resources() {
             category === "All" || resource.category === category;
 
         return matchesSearch && matchesCategory;
+
     });
 
+    // Category Translations
+    const getCategoryName = (value) => {
+
+        const categoryNames = {
+            "All": "all",
+            "Women's Rights": "womensRights",
+            "Government Schemes": "governmentSchemes",
+            "Helplines": "helplines",
+            "Support Organizations": "supportOrganizations"
+        };
+
+        return t(categoryNames[value] || value);
+
+    };
+
+    // Website Link Fix
+    const getWebsiteUrl = (websiteLink) => {
+
+        const url = websiteLink.trim();
+
+        if (/^https?:\/\//i.test(url)) {
+            return url;
+        }
+
+        return `https://${url}`;
+
+    };
+
     return (
-        <div className="container">
 
-            <h1>Women's Support Resources</h1>
+        <div className="container resources-page">
 
-            <p>
-                Find useful information, support and services for women.
-            </p>
+            <h1>{t("resourcesTitle")}</h1>
+
+            <p>{t("resourcesDescription")}</p>
 
             {/* Search and Category Filter */}
+
             <div className="filter-section">
 
                 <input
                     type="text"
-                    placeholder="Search resources..."
+                    placeholder={t("searchPlaceholder")}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
@@ -118,52 +171,82 @@ function Resources() {
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
                 >
-                    <option value="All">Select Category</option>
-                    <option value="Women's Rights">Women's Rights</option>
-                    <option value="Government Schemes">Government Schemes</option>
-                    <option value="Helplines">Helplines</option>
-                    <option value="Support Organizations">
-                        Support Organizations
+
+                    <option value="All">
+                        {t("selectCategory")}
                     </option>
+
+                    <option value="Women's Rights">
+                        {t("womensRights")}
+                    </option>
+
+                    <option value="Government Schemes">
+                        {t("governmentSchemes")}
+                    </option>
+
+                    <option value="Helplines">
+                        {t("helplines")}
+                    </option>
+
+                    <option value="Support Organizations">
+                        {t("supportOrganizations")}
+                    </option>
+
                 </select>
 
             </div>
 
             {/* Resources List */}
+
             {loading ? (
-                <p>Loading resources...</p>
+
+                <p>{t("loading")}</p>
+
             ) : filteredResources.length === 0 ? (
-                <p>No resources found.</p>
+
+                <p>{t("noResources")}</p>
+
             ) : (
+
                 <div className="resource-list">
 
                     {filteredResources.map((resource) => (
+
                         <div className="service-card" key={resource._id}>
 
                             <h3>{resource.title}</h3>
 
                             <p>
-                                <strong>Category:</strong> {resource.category}
+                                <strong>{t("category")}:</strong>{" "}
+                                {getCategoryName(resource.category)}
                             </p>
 
                             <p>{resource.description}</p>
 
                             {resource.contactNumber && (
+
                                 <p>
-                                    <strong>Contact:</strong>{" "}
+                                    <strong>{t("contact")}:</strong>{" "}
                                     {resource.contactNumber}
                                 </p>
+
                             )}
 
+                            {/* Website Link */}
+
                             {resource.websiteLink && (
+
                                 <a
-                                    href={resource.websiteLink}
+                                    href={getWebsiteUrl(resource.websiteLink)}
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                 >
-                                    Visit Website
+                                    {t("visitWebsite")}
                                 </a>
+
                             )}
+
+                            {/* Favourite Button */}
 
                             <button
                                 className="favourite-button"
@@ -171,19 +254,25 @@ function Resources() {
                                     handleFavourite(resource._id)
                                 }
                             >
+
                                 {favourites.includes(resource._id)
-                                    ? "❤️ Remove Favourite"
-                                    : "♡ Add Favourite"}
+                                    ? t("removeFavourite")
+                                    : t("addFavourite")}
+
                             </button>
 
                         </div>
+
                     ))}
 
                 </div>
+
             )}
 
         </div>
+
     );
+
 }
 
 export default Resources;

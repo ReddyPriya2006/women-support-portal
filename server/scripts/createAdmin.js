@@ -5,7 +5,7 @@ require("dotenv").config();
 const connectDB = require("../config/db");
 const Admin = require("../models/Admin");
 
-const createAdmin = async() => {
+const createAdmin = async () => {
     try {
         await connectDB();
 
@@ -14,8 +14,14 @@ const createAdmin = async() => {
             email: "admin@gmail.com"
         });
 
+        // If admin already exists, update password
         if (existingAdmin) {
-            console.log("Admin already exists!");
+            const hashedPassword = await bcrypt.hash("Admin@123", 10);
+
+            existingAdmin.password = hashedPassword;
+            await existingAdmin.save();
+
+            console.log("Admin password updated successfully!");
             process.exit(0);
         }
 

@@ -452,7 +452,6 @@
 /* Mobile Responsive */
 
 @media (max-width: 800px) {
-
     .hero-section {
         flex-direction: column;
         padding: 30px 5%;
@@ -470,6 +469,7 @@
         font-size: 26px;
     }
 }
+
 /* Common Background for All Pages */
 
 body {
@@ -503,6 +503,7 @@ body {
 .admin-dashboard {
     background-color: transparent;
 }
+
 .forgot-password-link {
     text-align: right;
     margin: 10px 0 20px;
@@ -517,4 +518,472 @@ body {
 .forgot-password-link a:hover {
     color: #183A5A;
     text-decoration: underline;
+}
+
+/* Language Selector */
+
+.language-select {
+    padding: 8px 12px;
+    border: 1px solid #0d9488;
+    border-radius: 6px;
+    background-color: white;
+    color: #134e4a;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.language-select:hover {
+    border-color: #0f766e;
+}
+
+.language-select:focus {
+    box-shadow: 0 0 5px rgba(13, 148, 136, 0.4);
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+    padding: 80px 8%;
+    background: #E6F3FC;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #286FA8;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #183A5A;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #4b5963;
+    font-size: 16px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text h3 {
+    color: #183A5A;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #4b5963;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.about-button {
+    background: #286FA8;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.about-button:hover {
+    background: #183A5A;
+}
+
+.about-highlight {
+    background: #FFFFFF;
+    padding: 40px 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(24, 58, 90, 0.10);
+    border-bottom: 5px solid #286FA8;
+}
+
+.about-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.about-highlight h3 {
+    color: #183A5A;
+    font-size: 23px;
+}
+
+.about-highlight p {
+    color: #4b5963;
+    line-height: 1.8;
+}
+
+/* OUR SERVICES SECTION */
+
+.services-section {
+    padding: 80px 8%;
+    background: #FFFFFF;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.home-service-card {
+    background: #F4F9FD;
+    padding: 30px 22px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #D9ECF7;
+    transition: 0.3s ease;
+}
+
+.home-service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(40, 111, 168, 0.15);
+    border-color: #286FA8;
+}
+
+.service-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.home-service-card h3 {
+    color: #183A5A;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.home-service-card p {
+    color: #4b5963;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 95px;
+}
+
+.home-service-card button {
+    background: #286FA8;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.home-service-card button:hover {
+    background: #183A5A;
+}
+
+/* CALL TO ACTION SECTION */
+
+.home-cta {
+    background: linear-gradient(135deg, #183A5A, #286FA8);
+    padding: 65px 20px;
+    text-align: center;
+    color: white;
+}
+
+.home-cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.home-cta p {
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.home-cta button {
+    background: white;
+    color: #183A5A;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.home-cta button:hover {
+    background: #D9ECF7;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section,
+    .services-section {
+        padding: 50px 6%;
+    }
+
+    .home-cta h2 {
+        font-size: 24px;
+    }
+}
+/* RESOURCES PAGE DESIGN */
+
+.resources-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 35px 25px;
+}
+
+/* Heading */
+
+.resources-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.resources-subtitle {
+    color: #286FA8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.resources-heading h1 {
+    color: #183A5A;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.resources-heading p {
+    color: #4b5963;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Search and Filter */
+
+.resources-page .filter-section {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.resources-page .filter-section input,
+.resources-page .filter-section select {
+    width: 50%;
+    padding: 15px;
+    border: 1px solid #b5cfe0;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+    color: #183A5A;
+    outline: none;
+}
+
+.resources-page .filter-section input:focus,
+.resources-page .filter-section select:focus {
+    border-color: #286FA8;
+    box-shadow: 0 0 0 3px rgba(40, 111, 168, 0.12);
+}
+
+/* Resource Count */
+
+.resource-count {
+    color: #183A5A;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+/* Resource Grid */
+
+.resources-page .resource-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* Resource Cards */
+
+.resources-page .service-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #d9ecf7;
+    box-shadow: 0 5px 18px rgba(24, 58, 90, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.resources-page .service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(24, 58, 90, 0.15);
+    border-color: #286FA8;
+}
+
+.resource-card-icon {
+    width: 48px;
+    height: 48px;
+    background: #E6F3FC;
+    color: #286FA8;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.resources-page .service-card h3 {
+    color: #183A5A;
+    font-size: 21px;
+    margin: 0 0 15px;
+}
+
+/* Category */
+
+.resource-category {
+    display: inline-block;
+    width: fit-content;
+    background: #E6F3FC;
+    color: #286FA8;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Description */
+
+.resources-page .resource-description {
+    color: #4b5963;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* Contact */
+
+.resource-contact {
+    color: #183A5A;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Website Button */
+
+.resource-website-button {
+    display: inline-block;
+    width: fit-content;
+    background: #286FA8;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: auto;
+    transition: 0.3s;
+}
+
+.resource-website-button:hover {
+    background: #183A5A;
+}
+
+/* Favourite Button */
+
+.resources-page .favourite-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #E6F3FC;
+    color: #183A5A;
+    border: 1px solid #b5cfe0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.resources-page .favourite-button:hover {
+    background: #286FA8;
+    color: white;
+}
+
+/* Loading and Empty Message */
+
+.resource-message {
+    text-align: center;
+    color: #183A5A;
+    font-size: 17px;
+    padding: 40px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+
+    .resources-page .resource-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .resources-page {
+        padding: 25px 15px;
+    }
+
+    .resources-heading h1 {
+        font-size: 29px;
+    }
+
+    .resources-page .filter-section {
+        flex-direction: column;
+    }
+
+    .resources-page .filter-section input,
+    .resources-page .filter-section select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .resources-page .resource-list {
+        grid-template-columns: 1fr;
+    }
+
 }

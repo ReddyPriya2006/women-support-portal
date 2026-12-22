@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 function MyFavourites() {
+
+    const { t } = useTranslation();
+
     const [favourites, setFavourites] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -45,51 +49,59 @@ function MyFavourites() {
             const data = await response.json();
 
             if (data.success) {
-                setFavourites(
-                    favourites.filter(
+                setFavourites((previousFavourites) =>
+                    previousFavourites.filter(
                         (item) => item._id !== resourceId
                     )
                 );
+
+                alert(t("favouriteRemoved"));
+            } else {
+                alert(data.message);
             }
 
-            alert(data.message);
         } catch (error) {
             console.log(error);
-            alert("Something went wrong!");
+            alert(t("somethingWrong"));
         }
     };
 
     if (!token) {
         return (
             <div className="container">
-                <h2>Please login to view your favourites.</h2>
+                <h2>{t("loginToViewFavourites")}</h2>
             </div>
         );
     }
 
     return (
         <div className="container">
-            <h1>My Favourite Resources ❤️</h1>
+
+            <h1>{t("favouritesTitle")} ❤️</h1>
 
             {loading ? (
-                <p>Loading favourites...</p>
+                <p>{t("loadingFavourites")}</p>
             ) : favourites.length === 0 ? (
-                <p>No favourite resources added yet.</p>
+                <p>{t("noFavourites")}</p>
             ) : (
                 <div className="resource-list">
+
                     {favourites.map((resource) => (
+
                         <div className="service-card" key={resource._id}>
+
                             <h3>{resource.title}</h3>
 
                             <p>
-                                <strong>Category:</strong> {resource.category}
+                                <strong>{t("category")}:</strong>{" "}
+                                {resource.category}
                             </p>
 
                             <p>{resource.description}</p>
 
                             {resource.contactNumber && (
                                 <p>
-                                    <strong>Contact:</strong>{" "}
+                                    <strong>{t("contact")}:</strong>{" "}
                                     {resource.contactNumber}
                                 </p>
                             )}
@@ -100,20 +112,26 @@ function MyFavourites() {
                                     target="_blank"
                                     rel="noreferrer"
                                 >
-                                    Visit Website
+                                    {t("visitWebsite")}
                                 </a>
                             )}
 
                             <button
                                 className="favourite-button"
-                                onClick={() => removeFavourite(resource._id)}
+                                onClick={() =>
+                                    removeFavourite(resource._id)
+                                }
                             >
-                                ❤️ Remove Favourite
+                                {t("removeFavourite")}
                             </button>
+
                         </div>
+
                     ))}
+
                 </div>
             )}
+
         </div>
     );
 }

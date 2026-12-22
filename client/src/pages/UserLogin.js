@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 function UserLogin() {
+
+    const { t } = useTranslation();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -27,29 +30,32 @@ function UserLogin() {
 
             const data = await response.json();
 
-            setMessage(data.message);
-
             if (data.success) {
+                setMessage(t("loginSuccess"));
+
                 localStorage.setItem("userToken", data.token);
                 localStorage.setItem("userName", data.user.name);
+
                 window.location.href = "/resources";
+            } else {
+                setMessage(t("loginError"));
             }
 
         } catch (error) {
-            setMessage("Login failed. Please try again.");
+            setMessage(t("loginFailed"));
         }
     };
 
     return (
         <div className="container register-form">
 
-            <h1>User Login</h1>
+            <h1>{t("userLoginTitle")}</h1>
 
             <form onSubmit={handleLogin}>
 
                 <input
                     type="email"
-                    placeholder="Enter Your Email"
+                    placeholder={t("enterEmail")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -57,7 +63,7 @@ function UserLogin() {
 
                 <input
                     type="password"
-                    placeholder="Enter Your Password"
+                    placeholder={t("enterPassword")}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -65,11 +71,11 @@ function UserLogin() {
 
                 <div className="forgot-password-link">
                     <Link to="/forgot-password">
-                        Forgot Password?
+                        {t("forgotPassword")}
                     </Link>
                 </div>
 
-                <button type="submit">Login</button>
+                <button type="submit">{t("login")}</button>
 
             </form>
 

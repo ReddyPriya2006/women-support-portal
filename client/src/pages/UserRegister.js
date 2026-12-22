@@ -1,6 +1,10 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 function UserRegister() {
+
+    const { t } = useTranslation();
+
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -27,27 +31,31 @@ function UserRegister() {
 
             const data = await response.json();
 
-            setMessage(data.message);
-
             if (data.success) {
+                setMessage(t("registerSuccess"));
+
                 setName("");
                 setEmail("");
                 setPassword("");
+            } else {
+                setMessage(t("registerError"));
             }
 
         } catch (error) {
-            setMessage("Registration failed. Please try again.");
+            setMessage(t("registerFailed"));
         }
     };
 
     return (
-            <div className="container register-form">
-            <h1>User Registration</h1>
+        <div className="container register-form">
+
+            <h1>{t("registrationTitle")}</h1>
 
             <form onSubmit={handleRegister}>
+
                 <input
                     type="text"
-                    placeholder="Enter Your Name"
+                    placeholder={t("enterName")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -55,7 +63,7 @@ function UserRegister() {
 
                 <input
                     type="email"
-                    placeholder="Enter Your Email"
+                    placeholder={t("enterEmail")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -63,7 +71,7 @@ function UserRegister() {
 
                 <input
                     type="password"
-                    placeholder="Enter Your Password"
+                    placeholder={t("enterPassword")}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     minLength="6"
@@ -71,11 +79,13 @@ function UserRegister() {
                 />
 
                 <button type="submit">
-                    Register
+                    {t("register")}
                 </button>
+
             </form>
 
             {message && <p>{message}</p>}
+
         </div>
     );
 }
