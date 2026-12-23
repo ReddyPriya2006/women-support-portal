@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import API_BASE_URL from "../apiBaseUrl";
 
 function MyFavourites() {
 
@@ -16,7 +17,7 @@ function MyFavourites() {
             return;
         }
 
-        fetch("http://localhost:5000/api/favourites", {
+        fetch(`${API_BASE_URL}/api/favourites`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -37,7 +38,7 @@ function MyFavourites() {
     const removeFavourite = async (resourceId) => {
         try {
             const response = await fetch(
-                `http://localhost:5000/api/favourites/${resourceId}`,
+                `${API_BASE_URL}/api/favourites/${resourceId}`,
                 {
                     method: "DELETE",
                     headers: {

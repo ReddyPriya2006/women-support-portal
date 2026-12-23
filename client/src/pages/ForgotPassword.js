@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import API_BASE_URL from "../apiBaseUrl";
 
 function ForgotPassword() {
 
@@ -15,7 +16,7 @@ function ForgotPassword() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/users/forgot-password",
+                `${API_BASE_URL}/api/users/forgot-password`,
                 {
                     method: "POST",
                     headers: {
@@ -45,7 +46,7 @@ function ForgotPassword() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/users/reset-password",
+                `${API_BASE_URL}/api/users/reset-password`,
                 {
                     method: "POST",
                     headers: {

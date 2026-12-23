@@ -18,6 +18,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import MyFavourites from "./pages/MyFavourites";
 import AdminDashboard from "./pages/AdminDashboard";
 import AddResource from "./pages/AddResource";
+import LoginHistory from "./pages/LoginHistory";
 
 
 function Home() {
@@ -313,6 +314,12 @@ function App() {
                         {t("adminLogin")}
                     </Link>
 
+                    {localStorage.getItem("adminToken") && (
+                        <Link to="/admin/login-history">
+                            {t("loginHistoryTitle")}
+                        </Link>
+                    )}
+
                     <Link to="/register">
                         {t("register")}
                     </Link>
@@ -374,6 +381,11 @@ function App() {
                 <Route
                     path="/admin-dashboard"
                     element={<AdminDashboard />}
+                />
+
+                <Route
+                    path="/admin/login-history"
+                    element={<LoginHistory />}
                 />
 
                 <Route

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import API_BASE_URL from "../apiBaseUrl";
 
 function UserRegister() {
 
@@ -15,7 +16,7 @@ function UserRegister() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/users/register",
+                `${API_BASE_URL}/api/users/register`,
                 {
                     method: "POST",
                     headers: {

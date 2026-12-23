@@ -2,6 +2,7 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
+const LoginHistory = require("../models/LoginHistory");
 
 const sendOTPEmail = require("../utils/sendEmail");
 
@@ -104,6 +105,12 @@ const userLogin = async (req, res) => {
             }
         );
 
+        await LoginHistory.create({
+            name: user.name,
+            email: user.email,
+            role: "user"
+        });
+
         res.status(200).json({
             success: true,
             message: "User login successful",
@@ -166,6 +173,10 @@ const forgotPassword = async (req, res) => {
         try {
             await sendOTPEmail(user.email, otp);
         } catch (emailError) {
+            console.error(
+                "Password reset OTP email delivery failed:",
+                emailError.code || emailError.name
+            );
             user.resetOTPHash = null;
             user.resetOTPExpires = null;
             await user.save();

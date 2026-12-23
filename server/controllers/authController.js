@@ -1,15 +1,13 @@
 const Admin = require("../models/Admin");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const LoginHistory = require("../models/LoginHistory");
 
 // Admin Login
 const adminLogin = async (req, res) => {
     try {
         // Get email and password from request
         const { email, password } = req.body;
-
-        console.log("Login Email:", email);
-        console.log("Password Received:", !!password);
 
         // Check email and password
         if (!email || !password) {
@@ -55,6 +53,12 @@ const adminLogin = async (req, res) => {
                 expiresIn: "1d"
             }
         );
+
+        await LoginHistory.create({
+            name: admin.name,
+            email: admin.email,
+            role: "admin"
+        });
 
         // Send response
         res.status(200).json({

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import API_BASE_URL from "../apiBaseUrl";
 
 function Resources() {
 
@@ -16,7 +17,7 @@ function Resources() {
     // Get All Resources
     useEffect(() => {
 
-        fetch("http://localhost:5000/api/resources")
+        fetch(`${API_BASE_URL}/api/resources`)
             .then((response) => response.json())
             .then((data) => {
                 setResources(data.resources || []);
@@ -34,7 +35,7 @@ function Resources() {
 
         if (token) {
 
-            fetch("http://localhost:5000/api/favourites", {
+            fetch(`${API_BASE_URL}/api/favourites`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -68,7 +69,7 @@ function Resources() {
         try {
 
             const response = await fetch(
-                `http://localhost:5000/api/favourites/${resourceId}`,
+                `${API_BASE_URL}/api/favourites/${resourceId}`,
                 {
                     method: isFavourite ? "DELETE" : "POST",
                     headers: {

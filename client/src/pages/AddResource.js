@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import API_BASE_URL from "../apiBaseUrl";
 
 function AddResource() {
     const [title, setTitle] = useState("");
@@ -13,7 +14,7 @@ function AddResource() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/resources",
+                `${API_BASE_URL}/api/resources`,
                 {
                     method: "POST",
                     headers: {

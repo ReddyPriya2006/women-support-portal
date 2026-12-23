@@ -1,5 +1,3 @@
-require("dotenv").config();
-
 const bcrypt = require("bcryptjs");
 const connectDB = require("../config/db");
 const Admin = require("../models/Admin");

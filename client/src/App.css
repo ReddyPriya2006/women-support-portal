@@ -275,6 +275,35 @@
     cursor: pointer;
 }
 
+.login-history-table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.login-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.login-history-table th,
+.login-history-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #d9ecf7;
+}
+
+.login-history-table th {
+    color: #183A5A;
+    background: #D9ECF7;
+}
+
+.login-history-error {
+    color: #b02a37;
+}
+
 .edit-btn {
     background-color: #286FA8;
 }

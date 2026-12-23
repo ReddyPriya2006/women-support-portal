@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import API_BASE_URL from "../apiBaseUrl";
 
 function AdminDashboard() {
     const { t } = useTranslation();
@@ -16,7 +17,7 @@ function AdminDashboard() {
     const token = localStorage.getItem("adminToken");
 
     const fetchResources = () => {
-        fetch("http://localhost:5000/api/resources")
+        fetch(`${API_BASE_URL}/api/resources`)
             .then((response) => response.json())
             .then((data) => setResources(data.resources || []))
             .catch((error) => console.log(error));
@@ -40,7 +41,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/resources/${editId}`,
+                `${API_BASE_URL}/api/resources/${editId}`,
                 {
                     method: "PUT",
                     headers: {
@@ -76,7 +77,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/resources/${id}`,
+                `${API_BASE_URL}/api/resources/${id}`,
                 {
                     method: "DELETE",
                     headers: {
