@@ -382,7 +382,10 @@ function App() {
                     path="/admin-dashboard"
                     element={<AdminDashboard />}
                 />
-
+                <Route
+                  path="/admin/login"
+                  element={<AdminLogin />}
+                />
                 <Route
                     path="/admin/login-history"
                     element={<LoginHistory />}
